@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Planning — Silver Fern Produce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;1,300&family=PT+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sf-rich-soil: #3F4948;
+    --sf-fern: #69936C;
+    --sf-stirling-silver: #B3B3B3;
+    --sf-light-silver: #F2F2F2;
+    --sf-spring-green: #A1DBA6;
+    --ws-produce-dark: #A34900;
+    --ws-produce-primary: #DB6E14;
+    --ws-produce-desat1: #F4D3B8;
+    --ws-produce-desat2: #FFF3E5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--sf-rich-soil);
+    background: #fff;
+  }
+
+  .site-header {
+    background: var(--sf-rich-soil);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+  .site-header .brand {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sf-spring-green);
+    margin-bottom: 0.25rem;
+  }
+  .site-header h1 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: 0.125em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .site-header .subtitle {
+    font-family: 'PT Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--sf-spring-green);
+  }
+
+  .doc-nav {
+    background: var(--sf-light-silver);
+    border-bottom: 2px solid var(--sf-stirling-silver);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .doc-nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    justify-content: center;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .doc-nav a {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sf-rich-soil);
+    text-decoration: none;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .doc-nav a:hover,
+  .doc-nav a:focus {
+    color: var(--ws-produce-primary);
+    border-bottom-color: var(--ws-produce-primary);
+  }
+  .doc-nav .sep { color: var(--sf-stirling-silver); user-select: none; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+
+  .doc-section { margin-bottom: 3rem; }
+  .doc-section + .doc-section { border-top: 2px solid var(--sf-light-silver); padding-top: 2.5rem; }
+
+  h2 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.125em;
+    text-transform: uppercase;
+    color: var(--sf-rich-soil);
+    margin-bottom: 0.75rem;
+  }
+  h3 {
+    font-family: 'PT Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+    color: var(--sf-fern);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  h4 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--sf-rich-soil);
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  p { margin-bottom: 0.85rem; }
+  strong { font-weight: 600; }
+  a { color: var(--ws-produce-primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .callout {
+    background: var(--ws-produce-desat2);
+    border-left: 4px solid var(--ws-produce-primary);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+  }
+  .callout.green {
+    background: #f0f7f0;
+    border-left-color: var(--sf-fern);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.25rem;
+    font-size: 13.5px;
+  }
+  thead th {
+    background: var(--sf-rich-soil);
+    color: #fff;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+  }
+  thead th:first-child { border-radius: 6px 0 0 0; }
+  thead th:last-child { border-radius: 0 6px 0 0; }
+  tbody td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid #e4e7e7;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) td { background: var(--sf-light-silver); }
+  tbody tr:hover td { background: var(--ws-produce-desat2); }
+
+  ul, ol { margin-left: 1.4rem; margin-bottom: 0.85rem; }
+  li { margin-bottom: 0.3rem; }
+  li::marker { color: var(--sf-fern); }
+
+  .flow-diagram {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem 0 2rem;
+  }
+  .flow-box {
+    background: var(--sf-light-silver);
+    border: 1px solid var(--sf-stirling-silver);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 130px;
+  }
+  .flow-box.accent {
+    background: var(--ws-produce-desat2);
+    border-color: var(--ws-produce-primary);
+    color: var(--ws-produce-dark);
+  }
+  .flow-box.result {
+    background: var(--sf-fern);
+    border-color: var(--sf-fern);
+    color: #fff;
+  }
+  .flow-arrow {
+    font-size: 18px;
+    color: var(--sf-stirling-silver);
+    font-weight: 600;
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--sf-stirling-silver);
+    margin-bottom: 1.5rem;
+  }
+  .tab-bar button {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--sf-light-silver);
+    color: var(--sf-rich-soil);
+    border: 2px solid var(--sf-stirling-silver);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    padding: 0.55rem 1.2rem;
+    cursor: pointer;
+    position: relative;
+    top: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .tab-bar button.active,
+  .tab-bar button:hover {
+    background: #fff;
+    color: var(--ws-produce-primary);
+    border-color: var(--sf-stirling-silver);
+    border-bottom: 2px solid #fff;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .glossary-item {
+    background: var(--sf-light-silver);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--sf-fern);
+  }
+  .glossary-item .term {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--sf-rich-soil);
+    margin-bottom: 0.15rem;
+  }
+  .glossary-item .def {
+    font-size: 13px;
+    color: #5a6665;
+  }
+
+  .example-box {
+    background: var(--sf-light-silver);
+    border: 1px solid var(--sf-stirling-silver);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .example-box .example-label {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ws-produce-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .site-footer {
+    background: var(--sf-rich-soil);
+    color: var(--sf-stirling-silver);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 1.5rem 2rem;
+  }
+  .site-footer span { color: var(--sf-spring-green); }
+
+  @media (max-width: 640px) {
+    .site-header h1 { font-size: 20px; }
+    .container { padding: 1.25rem 1rem 3rem; }
+    .doc-nav ul { gap: 0.2rem 0.75rem; }
+    .flow-diagram { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">Silver Fern&trade; &middot; Produce</div>
+  <h1>Space Planning</h1>
+  <div class="subtitle">User Guide</div>
+</header>
+
+<nav class="doc-nav" aria-label="Document sections">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li class="sep">|</li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li class="sep">|</li>
+    <li><a href="#using-space-planning">Using Space Planning</a></li>
+    <li class="sep">|</li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION: OVERVIEW
+     ═══════════════════════════════════════════════════ -->
+<section id="overview" class="doc-section">
+  <h2>What Is Space Planning?</h2>
+
+  <div class="callout green">
+    Space Planning answers one question: <strong>"Do we have enough physical growing space for all our scheduled jobs?"</strong>
+  </div>
+
+  <p>Space Planning takes every job on your production schedule, determines how much bench, rack, or block space it needs each week, and compares that demand against the space available at each location. The result is a utilization percentage per location per week&mdash;anything over 100% means you're overbooked.</p>
+
+  <h3>At a Glance</h3>
+
+  <div class="flow-diagram">
+    <div class="flow-box">Setup<br><small>Types, Categories, Specs, Capacity</small></div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-box">Jobs<br><small>Recipe, Qty, Location, Weeks</small></div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-box">Space Events<br><small>Schedule Overrides</small></div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-box accent">Calculation Engine</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-box result">Utilization %</div>
+  </div>
+
+  <h3>Key Benefits</h3>
+  <ul>
+    <li><strong>Forecast capacity</strong> &mdash; See weeks in advance where space will be tight</li>
+    <li><strong>Prevent overbooking</strong> &mdash; Catch conflicts before crops are in the ground</li>
+    <li><strong>Location-level visibility</strong> &mdash; Drill from farm-wide totals down to individual sections</li>
+    <li><strong>Customer &amp; category breakdowns</strong> &mdash; Understand who and what is consuming space</li>
+    <li><strong>Flexible configuration</strong> &mdash; Customize specs per customer, location, or both</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION: HOW IT WORKS
+     ═══════════════════════════════════════════════════ -->
+<section id="how-it-works" class="doc-section">
+  <h2>How It Works</h2>
+
+  <div class="tab-bar">
+    <button class="active" onclick="switchTab(event, 'tab-setup')">Setup</button>
+    <button onclick="switchTab(event, 'tab-events')">Events</button>
+    <button onclick="switchTab(event, 'tab-calculation')">Calculation</button>
+    <button onclick="switchTab(event, 'tab-output')">Views &amp; Reports</button>
+  </div>
+
+  <!-- ── TAB: SETUP ── -->
+  <div id="tab-setup" class="tab-content active">
+    <h3>Space Types</h3>
+    <p>A Space Type represents a kind of physical growing surface&mdash;benches, racks, floor blocks, tables, etc. All downstream configuration references a Space Type: specs define how big things are on it, locations define how many are available, and the plan tracks demand against it.</p>
+
+    <h3>Space Categories</h3>
+    <p>A Space Category groups space needs by growing phase. For example, "Propagation" and "Finishing" might be separate categories. Each product category maps to exactly one Space Category, so all recipes in a product category share the same space rules.</p>
+
+    <h3>Specs (Dimensions)</h3>
+    <p>A Spec defines the physical footprint of one unit (pot, tray, etc.) on a given space type&mdash;its width and length in inches. Specs can be customized per customer and/or location with a priority system:</p>
+    <table>
+      <thead><tr><th>Priority</th><th>Customer</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td>1st (most specific)</td><td>Exact customer</td><td>Exact location</td></tr>
+        <tr><td>2nd</td><td>Exact customer</td><td>Any location</td></tr>
+        <tr><td>3rd</td><td>Any customer</td><td>Exact location</td></tr>
+        <tr><td>4th (default)</td><td>Any customer</td><td>Any location</td></tr>
+      </tbody>
+    </table>
+    <p>The system always uses the most specific match available. This means you can set a default spec for general use and create customer- or location-specific overrides as needed.</p>
+
+    <p>The <strong>Stagger</strong> option accounts for hexagonal (offset-row) pot arrangements. When enabled, the system recognizes that pots pack more tightly, reducing the effective area per unit by approximately 13%.</p>
+
+    <h3>Location Capacity</h3>
+    <p>Location Capacity defines how much space of each type is available at each location, by year and week range.</p>
+    <ul>
+      <li>Each record covers a contiguous range of weeks within a year (e.g., weeks 1&ndash;26 of 2026)</li>
+      <li>The <strong>Space Amount</strong> is the number of space units available (e.g., 50 benches)</li>
+      <li>The <strong>Relief Amount</strong> is a percentage reduction applied during the cleanup week after a crop is harvested</li>
+      <li><strong>Location hierarchy matters:</strong> totals include capacity from all sub-locations (e.g., a greenhouse total includes all its sections)</li>
+    </ul>
+  </div>
+
+  <!-- ── TAB: EVENTS ── -->
+  <div id="tab-events" class="tab-content">
+    <h3>What Are Space Events?</h3>
+    <p>Space Events let you change <em>which</em> space type a job uses during specific weeks of its lifecycle. Normally, a job uses whatever space type its spec defines. But events&mdash;triggered by dates relative to the job&mdash;can override this.</p>
+
+    <div class="example-box">
+      <div class="example-label">Example</div>
+      A crop might start on benches for propagation, then move to racks for finishing. A Space Event can say: "Starting 6 weeks after the job begins, use Rack space instead of Bench space for 4 weeks."
+    </div>
+
+    <h3>How Events Are Assigned</h3>
+    <ul>
+      <li>Space Events are defined at the <strong>product category</strong> level</li>
+      <li>All recipes in that category inherit the events automatically</li>
+      <li>Individual recipes can <strong>exclude</strong> specific events if they don't apply</li>
+      <li>When a job is created, it receives the final set of events from its recipe</li>
+    </ul>
+
+    <div class="callout green">
+      <strong>Flow:</strong> Product Category defines events &rarr; Recipe can exclude some &rarr; Job gets the final set
+    </div>
+
+    <h3>Event Details</h3>
+    <p>Each Space Event contains one or more details specifying:</p>
+    <table>
+      <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Trigger</strong></td><td>When the override starts, relative to the job's start or ready week (e.g., "2 weeks after start")</td></tr>
+        <tr><td><strong>Duration</strong></td><td>How many weeks the override lasts</td></tr>
+        <tr><td><strong>Override Space Type</strong></td><td>The space type and category to use during those weeks</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Overlap Handling</h3>
+    <p>If multiple events produce overlapping week ranges for the same job, the system automatically resolves the conflict so that space is not double-counted.</p>
+  </div>
+
+  <!-- ── TAB: CALCULATION ── -->
+  <div id="tab-calculation" class="tab-content">
+    <h3>How Space Requirements Are Calculated</h3>
+    <p>For each job on the schedule, the system determines how much space it needs in every week of its lifecycle. Here's what goes into that calculation:</p>
+
+    <h4>1. Determine the Quantity</h4>
+    <p>The number of plants occupying space depends on where the week falls:</p>
+    <table>
+      <thead><tr><th>Period</th><th>Quantity Used</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Active growing period</strong> (start through ready week)</td><td>Full quantity</td></tr>
+        <tr><td><strong>Relief week</strong> (one week after ready)</td><td>Reduced quantity&mdash;the crop is harvested but cleanup is underway</td></tr>
+        <tr><td><strong>Outside those windows</strong></td><td>Zero&mdash;the job consumes no space</td></tr>
+      </tbody>
+    </table>
+
+    <h4>2. Look Up Dimensions</h4>
+    <p>The system finds the best matching spec for the job's space category, space type, customer, and location using the 4-level priority described in Setup. If a Space Event override is active for the current week, the override's space type is used instead.</p>
+
+    <h4>3. Calculate Space Required</h4>
+    <p>The spec's width and length are converted from square inches to square feet, then multiplied by quantity. If stagger packing is enabled, a further reduction is applied. The result is always <strong>rounded up</strong>&mdash;you can't use a fraction of a bench.</p>
+
+    <div class="example-box">
+      <div class="example-label">Example</div>
+      A job has 500 plants, each occupying 0.5 sq ft on a bench. That's 250 sq ft of bench space&mdash;if each bench is 1 unit, the job needs 250 benches that week.
+    </div>
+
+    <h4>4. Roll Up the Hierarchy</h4>
+    <p>Locations form a parent-child tree (e.g., Farm &rarr; Greenhouse &rarr; Section). After calculating requirements at the lowest level, the system rolls totals up so that each parent location shows the combined demand of all its sub-locations.</p>
+
+    <div class="example-box">
+      <div class="example-label">Example</div>
+      Greenhouse A contains Section 1 (needs 40 benches) and Section 2 (needs 60 benches). Greenhouse A's total space required is 100 benches.
+    </div>
+
+    <h4>5. Compare Against Capacity</h4>
+    <p>The final step compares each location's total space required against its total space available, producing a utilization percentage. Values above 100% indicate overbooking.</p>
+  </div>
+
+  <!-- ── TAB: OUTPUT ── -->
+  <div id="tab-output" class="tab-content">
+    <h3>Overview Chart</h3>
+    <p>A chart plotting space utilization percentage across weeks, with a 100% reference line. Each series represents a Location + Space Type combination. Weeks above the 100% line indicate overbooking at that location.</p>
+
+    <h3>Space Plan Grid</h3>
+    <p>A detailed grid view showing for each row: Location, Year, Week, Space Type, Space Required, Space Available, and Utilization %. Both direct values (this location only) and totals (including sub-locations) are displayed.</p>
+    <p>Use the <strong>Requery</strong> button to recalculate the plan after schedule changes.</p>
+
+    <h3>Pivot View</h3>
+    <p>A compact grid with weeks as columns (1&ndash;53). Each row represents a unique combination of Location, Customer, Year, Category, Space Category, and Space Type. Right-click any cell and select <strong>Open in Schedule</strong> to jump directly to the production schedule filtered to that combination.</p>
+
+    <h3>Other Touchpoints</h3>
+    <table>
+      <thead><tr><th>Feature</th><th>Where</th><th>What It Shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Space Specs</strong></td><td>Recipes view</td><td>View and edit specs filtered by the selected recipe's space category</td></tr>
+        <tr><td><strong>Space Events</strong></td><td>Events view</td><td>Define and manage space events and their details</td></tr>
+        <tr><td><strong>Space Schedule</strong></td><td>Scheduling view</td><td>See resolved space needs per job with trigger dates</td></tr>
+        <tr><td><strong>Peak Space</strong></td><td>Job / Schedule views</td><td>The highest space demand for a job across all its weeks</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION: USING SPACE PLANNING
+     ═══════════════════════════════════════════════════ -->
+<section id="using-space-planning" class="doc-section">
+  <h2>Using Space Planning</h2>
+
+  <h3>Getting Started</h3>
+  <ol>
+    <li><strong>Define your Space Types</strong> &mdash; Create the types of growing surfaces you use (benches, racks, blocks, etc.)</li>
+    <li><strong>Set up Space Categories</strong> &mdash; Map your product categories to growing phases (propagation, finishing, etc.)</li>
+    <li><strong>Configure Specs</strong> &mdash; Enter the width and length of a single unit for each space type. Add customer- or location-specific overrides as needed.</li>
+    <li><strong>Enter Location Capacity</strong> &mdash; For each location, define how many units of each space type are available and for which weeks of the year.</li>
+    <li><strong>Set up Space Events</strong> (optional) &mdash; If jobs change space types during their lifecycle, create events with triggers and durations.</li>
+  </ol>
+
+  <h3>Viewing Results</h3>
+  <p>Once your schedule has jobs and your space configuration is in place:</p>
+  <ol>
+    <li>Navigate to the <strong>Space Planning</strong> section</li>
+    <li>Click <strong>Requery</strong> to run the calculation</li>
+    <li>Review results in the <strong>Overview Chart</strong> for a high-level picture, the <strong>Grid</strong> for detailed numbers, or the <strong>Pivot</strong> for a compact weekly breakdown</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Tip:</strong> After making changes to the schedule, specs, events, or capacity, always click Requery to refresh the plan with the latest data.
+  </div>
+
+  <h3>Understanding Utilization</h3>
+  <table>
+    <thead><tr><th>Utilization</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Below 100%</strong></td><td>Space available&mdash;you have room for more jobs</td></tr>
+      <tr><td><strong>At 100%</strong></td><td>Fully utilized&mdash;all available space is spoken for</td></tr>
+      <tr><td><strong>Above 100%</strong></td><td>Overbooked&mdash;more space is needed than is available. Consider rescheduling jobs or increasing capacity.</td></tr>
+    </tbody>
+  </table>
+  <p>There are two levels of utilization to be aware of:</p>
+  <ul>
+    <li><strong>Direct utilization</strong> &mdash; Only the jobs and capacity at a single location. Answers: "Is this specific location overbooked?"</li>
+    <li><strong>Total utilization</strong> &mdash; Includes all sub-locations below a location. Answers: "Is this location and everything under it overbooked?"</li>
+  </ul>
+
+  <h3>Common Scenarios</h3>
+
+  <h4>A location shows over 100% for certain weeks</h4>
+  <p>This means scheduled jobs require more space than is available. You can resolve this by moving jobs to a different location, adjusting the schedule timing, or adding capacity at that location.</p>
+
+  <h4>A customer needs different pot sizes at a specific location</h4>
+  <p>Create a customer- and location-specific spec. The system will automatically use it instead of the default spec for jobs matching that customer and location.</p>
+
+  <h4>A crop moves from benches to racks partway through its cycle</h4>
+  <p>Create a Space Event on the product category with a trigger relative to the job's start or ready week. Specify the duration and the replacement space type. All jobs in that category will automatically pick up the override.</p>
+
+  <h4>A specific recipe should not follow the category's event</h4>
+  <p>Exclude the event for that recipe. The job will use its default space type for the full duration instead.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION: GLOSSARY
+     ═══════════════════════════════════════════════════ -->
+<section id="glossary" class="doc-section">
+  <h2>Glossary</h2>
+
+  <h3>Core Concepts</h3>
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">Space Planning</div><div class="def">The system for forecasting how much physical growing space all scheduled jobs will consume at each location, week by week, and comparing that demand against available capacity.</div></div>
+    <div class="glossary-item"><div class="term">Job</div><div class="def">A single scheduled production run of a recipe for a customer. Has a start week, ready week, quantity, location, and customer. The fundamental unit that consumes space.</div></div>
+    <div class="glossary-item"><div class="term">Recipe</div><div class="def">A product definition (what is being grown). Each recipe belongs to one product category and one plan.</div></div>
+    <div class="glossary-item"><div class="term">Plan</div><div class="def">A grouping of recipes into a named production plan (e.g., "Spring 2026"). Used for filtering and organization.</div></div>
+    <div class="glossary-item"><div class="term">Lot</div><div class="def">A batch grouping of jobs. Multiple jobs can belong to the same lot.</div></div>
+  </div>
+
+  <h3>Space Dimensions</h3>
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">Space Category</div><div class="def">Classification of the growing phase (e.g., "Propagation," "Finishing"). Determines which specs apply. Linked to product categories.</div></div>
+    <div class="glossary-item"><div class="term">Space Type</div><div class="def">The physical surface a crop occupies (bench, rack, floor block). Capacity is defined per space type; specs define dimensions per space type.</div></div>
+    <div class="glossary-item"><div class="term">Spec</div><div class="def">A configuration defining the width and length of one unit on a given space type. Can be customized per customer, location, both, or set as a default.</div></div>
+    <div class="glossary-item"><div class="term">Stagger</div><div class="def">Hexagonal (offset-row) pot arrangement. Allows tighter packing and reduces effective area per unit by approximately 13%.</div></div>
+  </div>
+
+  <h3>Time Concepts</h3>
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">Week Start</div><div class="def">The week when a job begins occupying space.</div></div>
+    <div class="glossary-item"><div class="term">Week Ready</div><div class="def">The week when a job's crop is ready for harvest or shipment.</div></div>
+    <div class="glossary-item"><div class="term">Relief Week</div><div class="def">The single week after the ready week. The crop has been harvested but cleanup is underway, so a reduced amount of space is still occupied.</div></div>
+    <div class="glossary-item"><div class="term">Relief Amount</div><div class="def">A percentage configured per location. During the relief week, the effective space used is reduced by this amount.</div></div>
+  </div>
+
+  <h3>Location Hierarchy</h3>
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">Location</div><div class="def">A physical place in the hierarchy (farm, greenhouse, section). Locations can have parent-child relationships.</div></div>
+    <div class="glossary-item"><div class="term">Location Capacity</div><div class="def">How many units of a given space type are available at a location during specific weeks. Defined per year.</div></div>
+    <div class="glossary-item"><div class="term">Total Capacity</div><div class="def">A location's own capacity plus the capacity of all its sub-locations for the same space type and week.</div></div>
+  </div>
+
+  <h3>Events &amp; Overrides</h3>
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">Space Event</div><div class="def">A rule that changes which space type a job uses during specific weeks of its lifecycle. Defined at the product category level and inherited by recipes.</div></div>
+    <div class="glossary-item"><div class="term">Trigger</div><div class="def">Defines when a space event activates, relative to the job's start or ready week (e.g., "3 weeks after start").</div></div>
+    <div class="glossary-item"><div class="term">Duration</div><div class="def">How many weeks a space event override lasts, starting from the trigger date.</div></div>
+    <div class="glossary-item"><div class="term">Space Type Override</div><div class="def">During the event's active weeks, the job uses a different space type than its default, which changes both the dimensions used and which capacity pool is drawn from.</div></div>
+  </div>
+
+  <h3>Results</h3>
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">Space Required</div><div class="def">The number of space units a job (or group of jobs) needs in a given week. Always rounded up to whole units.</div></div>
+    <div class="glossary-item"><div class="term">Total Space Required</div><div class="def">The combined space required at a location including all its sub-locations.</div></div>
+    <div class="glossary-item"><div class="term">Utilization</div><div class="def">The ratio of demand to supply. Expressed as a percentage&mdash;values above 100% indicate overbooking.</div></div>
+    <div class="glossary-item"><div class="term">Peak Space</div><div class="def">The highest single-week space requirement for a job across its entire lifecycle. Shown as a quick summary on schedule views.</div></div>
+  </div>
+</section>
+
+</div>
+
+<footer class="site-footer">
+  <span>Silver Fern&trade;</span> &middot; Produce &middot; Space Planning
+</footer>
+
+<script>
+function switchTab(e, tabId) {
+  document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+</script>
+</body>
+</html>
